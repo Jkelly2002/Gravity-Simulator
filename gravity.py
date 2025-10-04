@@ -19,7 +19,7 @@ centery = 400
 middle = [450, 450]
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 variables.screen = screen
-zoom = 200
+zoom = 20000
 Trails = True
 
 if __name__ == "__main__":
@@ -27,7 +27,7 @@ if __name__ == "__main__":
     x = random.randint(9, 800 * 3)
     y = random.randint(0, 800 * 3)
     sun = object.object(
-        "sun", 600, 600, 0, 6, 9000000, 900000 / 100, color=(100, 100, 20), center=False
+        "sun", 600, 600, 0, 6, 9000000, 900000 / 100, color=(100, 100, 20), center=True
     )
     g_menu = pygame.Surface((100, 50))
     g_menu.fill((50, 50, 50))
@@ -38,21 +38,27 @@ if __name__ == "__main__":
         x = random.randint(0, 1600)
         y = random.randint(0, 1600)
 
-        mass = random.randint(1, 400000)
+        mass = random.randint(1, 40000000)
         mass = 500
         obj = object.object(
-            "earth", 600, 300, 350, 0, mass * 10, 5, color=(20, 20, 250)
+            "earth", 600, 3000000, 4000, 0, mass * 10, 5, color=(20, 20, 250)
         )
         bodies.append(obj)
         obj = object.object(
-            "Mars", 600, 100, 800, 0, mass * 11, 5, color=(200, 20, 100)
+            "Moon", 800, 3000000, 4000, 0, mass, 1, color=(20, 20, 250)
         )
         bodies.append(obj)
         obj = object.object(
-            "venus", 600, 700, 200, 0, mass * 1, 1, color=(200, 200, 100)
+            "Mars", -900000, 600, 800, -9000, mass * 11, 5, color=(200, 20, 100)
         )
         bodies.append(obj)
-        for i in range(50):
+        obj = object.object(
+            "venus", 600000, 600, 200, -9000, mass * 1, 1, color=(200, 200, 100)
+        )
+        bodies.append(obj)
+        
+        bodies.append(obj)
+        for i in range(5):
             x = random.randint(-80000 * 3, 80000 * 3)
             y = random.randint(-80000 * 3, 80000 * 3)
             dx = random.randint(-16000, 16000)
@@ -65,7 +71,7 @@ if __name__ == "__main__":
 
     while True:
         font = pygame.font.SysFont("Arial", 36)
-        textz = "Zoom (z/x): " + str(int(100 / zoom) / 100) + "x"
+        textz = "Zoom (z/x): " + str(int(10000 / zoom) / 10000) + "x"
         textt = "Time (q/w): " + str(int(100 / variables.time) / 100) + "x"
         textz_surface = font.render(textz, True, (255, 255, 255))
         textt_surface = font.render(textt, True, (255, 255, 255))

@@ -31,7 +31,7 @@ class object:
                #print(math.degrees(angle))
                #print(dist)
                try:
-                   gravity = ((i.mass * self.mass)/dist) * 10
+                   gravity = ((i.mass * self.mass)/math.pow((dist),2)) * 10000000
                except:
                     gravity = 0
                vec = [gravity, angle]
